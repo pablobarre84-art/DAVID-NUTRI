@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrición David Barreña</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"></span>
+                <span class="logo-text">Nutrición <strong>David Barreña</strong></span>
+            </a>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar productos, dietas...">
+                <button id="searchBtn" class="search-btn"></button>
+                <div id="searchResults" class="search-results hidden"></div>
+            </div>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <ul class="nav-list">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+                <li><a href="#productos" class="nav-link">Productos</a></li>
+                <li><a href="#dietas" class="nav-link">Dietas</a></li>
+                <li><a href="#inscripcion" class="nav-link">Inscripción</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="layout">
+
+        <aside class="aside-left" id="asideLeft">
+            <div class="card auth-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabLogin">Iniciar sesión</button>
+                    <button class="auth-tab" id="tabRegister">Registrarse</button>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <label for="loginEmail">Correo electrónico</label>
+                    <input type="email" id="loginEmail" required placeholder="tu@email.com">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                    <p class="auth-msg" id="loginMsg"></p>
+                </form>
+
+                <form id="registerForm" class="auth-form hidden">
+                    <label for="regName">Nombre completo</label>
+                    <input type="text" id="regName" required placeholder="Tu nombre">
+                    <label for="regEmail">Gmail</label>
+                    <input type="email" id="regEmail" required placeholder="tu@email.com">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+                    <label for="regPhone">Teléfono</label>
+                    <input type="tel" id="regPhone" placeholder="+34 600 000 000">
+                    <button type="submit" class="btn btn-primary">Crear cuenta</button>
+                    <p class="auth-msg" id="regMsg"></p>
+                </form>
+
+                <div id="userPanel" class="user-panel hidden">
+                    <p class="user-greeting">Hola, <strong id="userName"></strong></p>
+                    <button class="btn btn-outline" id="logoutBtn">Cerrar sesión</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+
+            <section id="inicio" class="hero">
+                <div class="hero-content">
+                    <h1>Transforma tu salud con <span class="highlight">Dietas personalizadas</span></h1>
+                    <p>Planes de dieta a medida y suplementos de calidad para alcanzar tus objetivos.</p>
+                    <div class="hero-btns">
+                        <a href="#inscripcion" class="btn btn-primary">Inscribete</a>
+                        <a href="#productos" class="btn btn-outline">Ver productos</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sobre-mi" class="section">
+                <h2 class="section-title">Sobre mí</h2>
+                <div class="bio-container">
+                    <div class="bio-photo">
+                        <img src="https://via.placeholder.com/300x300?text=David+Barreña" alt="David Barreña">
+                    </div>
+                    <div class="bio-text">
+                        <h3>David Barreña</h3>
+                        <p class="bio-role">Dietista-Nutricionista</p>
+                        <p>Soy David Barreña, dietista-nutricionista colegiado con más de 10 años de experiencia ayudando a mis pacientes a alcanzar un estilo de vida saludable. Mi enfoque combina la ciencia nutricional con un acompañamiento cercano y personalizado.</p>
+                        <p>Creo firmemente que no existen dietas milagro, sino hábitos sostenibles adaptados a cada persona. Mi misión es que encuentres el equilibrio entre disfrutar de la comida y cuidar de tu salud.</p>
+                        <div class="bio-social">
+                            <a href="https://instagram.com/davidbarrena" target="_blank" class="social-link" title="Instagram">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                            <a href="mailto:david@nutriciondavidbarrena.es" class="social-link" title="Email">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </a>
+                            <a href="tel:+34600000000" class="social-link" title="Teléfono">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="productos" class="section">
+                <h2 class="section-title">Productos</h2>
+                <div class="products-grid" id="productsGrid">
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="prunex1 detox limpieza intestinal">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/iNk40nUgx_EFjSpIJepOZ5327ADnbZNOUap0SEfpe_o/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdXBy/YWJvZGllcy5jb20v/Y2RuL3Nob3AvZmls/ZXMvcHJ1bmV4MS5q/cGc_dj0xNzQxNDY3/MDcxJndpZHRoPTE0/NDU" alt="Prunex1"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Prunex1</h3>
+                            <p class="product-desc">Bebida detox de fibra natural para depuración intestinal.</p>
+                            <div class="product-footer">
+                                <span class="product-price">39,90€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="flora liv probioticos microbiota">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/A-KqgGHgi1vT8qVqasidZdPyx5fAS_3z6YF_9PPEuUo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jYXRh/bGluYXZpdmFzLmNv/bS9yYWlscy9hY3Rp/dmVfc3RvcmFnZS9y/ZXByZXNlbnRhdGlv/bnMvcHJveHkvZXlK/ZmNtRnBiSE1pT25z/aVpHRjBZU0k2TVRn/d01qRXdPU3dpY0hW/eUlqb2lZbXh2WWw5/cFpDSjlmUT09LS0z/Njc3YWM4NjQwY2Nl/MzEyZTVjNDRhODlh/YzE1ZGU1ZDNhZDg3/ZDc4L2V5SmZjbUZw/YkhNaU9uc2laR0Yw/WVNJNmV5Sm1iM0p0/WVhRaU9pSjNaV0p3/SWl3aWNtVnphWHBs/WDNSdlgyWnBkQ0k2/V3pZd01DdzJNREJk/ZlN3aWNIVnlJam9p/ZG1GeWFXRjBhVzl1/SW4xOS0tZjA3MWUz/MGVjYWQ3MzVmZDJh/YjU1YzlkOWY1NDEy/ZmUwMmQ2NDMyMS9G/TE9SQS1MSVYlMjBG/VVhJT04ud2VicD9s/b2NhbGU9ZXM" alt="Flora Liv"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Flora Liv</h3>
+                            <p class="product-desc">Probióticos y prebióticos para equilibrar la microbiota.</p>
+                            <div class="product-footer">
+                                <span class="product-price">46,00€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="thermo t3 termogenico quemagrasas">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/4dQdGb-cFMS16zwxAw47Qq9zgSa9eyaEPH6f4TFI-Io/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdXBy/YWJvZGllcy5jb20v/Y2RuL3Nob3AvZmls/ZXMvVGhlcm1vLXQz/LWZ1eGlvbi5qcGc_/dj0xNzQxNDY3MDk4/JndpZHRoPTE5NDY" alt="Thermo T3"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Thermo T3</h3>
+                            <p class="product-desc">Termogénico natural para acelerar el metabolismo.</p>
+                            <div class="product-footer">
+                                <span class="product-price">41,25€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="nocarb control carbohidratos glucosa">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/GbzWKeXK_tjfhr-Yico7QGRVWli-HC0ChyOz5hpP-TQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcm9k/dWN0b3NuYXR1cmFs/ZXNudXRyYWNldXRp/Y29zLmNvbS9jZG4v/c2hvcC9maWxlcy9O/b0NhcmJfVGVfNDgw/eDQ4MC5wbmc_dj0x/NzMyMjExMjI0" alt="Nocarb-T"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Nocarb-T</h3>
+                            <p class="product-desc">Control natural de carbohidratos y glucosa.</p>
+                            <div class="product-footer">
+                                <span class="product-price">41,25€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="cafe fit cafe verde control peso">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/JZMXV6AlAoK49GC7rgmvGfK_DuH17waFmgJJwjMI1jg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcm9k/dWN0b3NuYXR1cmFs/ZXNudXRyYWNldXRp/Y29zLmNvbS9jZG4v/c2hvcC9maWxlcy9D/YWZlX0ZpdGNsZWFu/XzQ4MHg0ODAucG5n/P3Y9MTY5MTgwOTAx/Ng" alt="Café & Café Fit"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Café & Café Fit</h3>
+                            <p class="product-desc">Café gourmet con extracto de café verde para controlar el peso.</p>
+                            <div class="product-footer">
+                                <span class="product-price">50,50€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="vitaenergia energia vitalidad">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/SY1B0wXpAVCKfIkyZObN9qvTHwWCCzTAQbq3rPqgc8M/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9odHRw/Mi5tbHN0YXRpYy5j/b20vRF9RX05QXzJY/Xzk5MDM3MC1NUEU4/MzYxNzc2NTQ5Ml8w/NDIwMjUtRS53ZWJw" alt="Vitaenergia"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Vitaenergia</h3>
+                            <p class="product-desc">Bebida energética natural con antioxidantes amazónicos.</p>
+                            <div class="product-footer">
+                                <span class="product-price">39,69€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="vita xtra t multivitaminico">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/l0sidaCKvdSXLbPVbiMD-i1P1KxdEfZswpZWQG2PJIQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9odHRw/Mi5tbHN0YXRpYy5j/b20vRF9OUV9OUF82/OTYxNDAtTUxVNzYz/MjcyNDE1NzhfMDUy/MDI0LU8ud2VicA" alt="Vita Xtra T"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Vita Xtra T</h3>
+                            <p class="product-desc">Multivitamínico con 15 vitaminas y 16 minerales.</p>
+                            <div class="product-footer">
+                                <span class="product-price">41,25€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="nutraday multivitaminico moringa">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/Rc2KmIf04JAOafeMg6-n_pc8iKKXDdX-vfOFLCxIdu0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NTFDeVRRMDFVLUwu/anBn" alt="Nutraday"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Nutraday</h3>
+                            <p class="product-desc">Multivitamínico con moringa y camu camu.</p>
+                            <div class="product-footer">
+                                <span class="product-price">41,25€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="on enfoque concentracion">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/pKvxvj_r7WIm8WBlJRws2Gf6WqerkmGA6OelyUneV4g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9kaXN0/cmlzcGEuY28vcmFp/bHMvYWN0aXZlX3N0/b3JhZ2UvcmVwcmVz/ZW50YXRpb25zL3By/b3h5L2V5SmZjbUZw/YkhNaU9uc2laR0Yw/WVNJNk1qSTRNemsx/Tml3aWNIVnlJam9p/WW14dllsOXBaQ0o5/ZlE9PS0tZTY0MTc5/ZGQyYzkzZjFiZWI1/NzA2YmJjOGI4ZjM4/MDUwNDlkMDBhZS9l/eUpmY21GcGJITWlP/bnNpWkdGMFlTSTZl/eUptYjNKdFlYUWlP/aUozWldKd0lpd2lj/bVZ6YVhwbFgzUnZY/MlpwZENJNld6WXdN/Q3cyTURCZGZTd2lj/SFZ5SWpvaWRtRnlh/V0YwYVc5dUluMTkt/LWYwNzFlMzBlY2Fk/NzM1ZmQyYWI1NWM5/ZDlmNTQxMmZlMDJk/NjQzMjEvb24ucG5n/P2xvY2FsZT1lcw" alt="ON"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">ON</h3>
+                            <p class="product-desc">Apoyo al enfoque y claridad mental.</p>
+                            <div class="product-footer">
+                                <span class="product-price">35,00€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="no stress relajante ansiedad">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/71X1MkL29c1lWtOUzrwCAiDoSit3VDmWZlRuvk5fwC0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdXBy/YWJvZGllcy5jb20v/Y2RuL3Nob3AvZmls/ZXMvTm8tc3RyZXNz/LUZ1eGlvbi5qcGc_/dj0xNzQxNDU4NzQx/JndpZHRoPTE5NDY" alt="No Stress"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">No Stress</h3>
+                            <p class="product-desc">Relajante natural con ashwagandha y magnesio.</p>
+                            <div class="product-footer">
+                                <span class="product-price">45,50€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="golden flx articulaciones movilidad">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/3iymVRwCuZVGHZNFOguv_92oriL3sOc0ebELQsbKoak/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9iZWJp/ZGFzbmF0dXJhbGVz/LmNvbS93cC1jb250/ZW50L3VwbG9hZHMv/MjAyNS8wNC9Hb2xk/ZW4tRkxYLUZ1WGlv/bi1DaGlsZS0xLndl/YnA" alt="Golden FLX"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Golden FLX</h3>
+                            <p class="product-desc">Antiinflamatorio natural para movilidad articular.</p>
+                            <div class="product-footer">
+                                <span class="product-price">45,50€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="alpha balance alcalinizante ph">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/VIbCv8JzA0kD4_ABbz4jQDE_VuCUdtbsHV41D4zZdOA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9mdXhp/b25lc3BhbmEuZXMv/d3AtY29udGVudC91/cGxvYWRzLzIwMjYv/MDYvRVNfMTUwOTc4/X0VYVF8xOTA2MjAy/Nl8yMTIwNDJfTUFJ/Ti5qcGc" alt="Alpha Balance"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Alpha Balance</h3>
+                            <p class="product-desc">Bebida verde alcalinizante para equilibrar el pH.</p>
+                            <div class="product-footer">
+                                <span class="product-price">41,25€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="pre sport entreno rendimiento">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/ehqQIsiJQ_RdXnYgNULS8bFCXrj9aazAv1uW9gkteNQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NjFwMGhwUjQ1R0wu/anBn" alt="Pre Sport"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Pre Sport</h3>
+                            <p class="product-desc">Bebida isotónica pre-entreno para rendimiento.</p>
+                            <div class="product-footer">
+                                <span class="product-price">46,00€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="post sport recuperacion muscular">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/SAwPb_2LxErXqzJtFIBvML9r9LiGh8xYLrtTuMKpUj0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aWVu/ZGFuYXR1cmlzdGFh/bm5lbC5jb20vd3At/Y29udGVudC91cGxv/YWRzLzIwMjUvMDkv/UG9zdC1TcG9ydC1G/dXhpb24tLnBuZw" alt="Post Sport"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Post Sport</h3>
+                            <p class="product-desc">Recuperación muscular post-entreno.</p>
+                            <div class="product-footer">
+                                <span class="product-price">46,00€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="biopro sport proteinas masa muscular">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/CvN0BVgGc5nDahuWjfmPfHVxHbXTEDfZy4OVBNBqAps/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sZXRl/bmdvLmNvbS9jZG4v/c2hvcC9maWxlcy8x/X2RiMTFjOGVkLTJh/ZTAtNGQwMS04N2Y1/LWFhMGRlNjlmMDUy/OC5qcGc_dj0xNzI2/Mjk2MDc0JndpZHRo/PTE0NDU" alt="Biopro+ Sport"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Biopro+ Sport</h3>
+                            <p class="product-desc">Batido de proteínas para ganar masa muscular.</p>
+                            <div class="product-footer">
+                                <span class="product-price">43,00€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="gano capuccino cafe funcional inmunologico">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/2RcCP0fE3QxtnZoST4g_9Spx048IuM7ywAYc9bTXtfU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdXBy/YWJvZGllcy5jb20v/Y2RuL3Nob3AvZmls/ZXMvR3Jhbm8tQ2Fw/dWNjaW9uLUNhZmUt/RnV4aW9uLmpwZz92/PTE3NDE1MTYxMzgm/d2lkdGg9MTQ0NQ" alt="Gano+ Capuccino"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Gano+ Capuccino</h3>
+                            <p class="product-desc">Café funcional con ganoderma para la inmunidad.</p>
+                            <div class="product-footer">
+                                <span class="product-price">29,50€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://ifuxion.com/davidbarri/enrollment/chooseperson" target="_blank" class="product-card" data-search="beauty in colageno piel anti-age">
+                        <div class="product-img"><img src="https://imgs.search.brave.com/6m3d6b2YQgMCfIzVOPV7fz2kjYX-rRl6lHRwumU0KpE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzYxSUVITTk1N2xM/LmpwZw" alt="Beauty-In"></div>
+                        <div class="product-info">
+                            <h3 class="product-name">Beauty-In</h3>
+                            <p class="product-desc">Suplemento anti-age para la piel con colágeno.</p>
+                            <div class="product-footer">
+                                <span class="product-price">43,70€</span>
+                                <span class="product-add-btn">Comprar</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <section id="dietas" class="section">
+                <h2 class="section-title">Planes de Dieta</h2>
+                <div class="diets-grid">
+                    <div class="diet-card" data-search="dieta perder peso">
+                        <div class="diet-icon"></div>
+                        <h3>Perder Peso</h3>
+                        <p>Plan personalizado para perder grasa de forma saludable y sostenible.</p>
+                        <ul class="diet-features">
+                            <li>Menú semanal adaptado</li>
+                            <li>Seguimiento</li>
+                        </ul>
+                        <div class="diet-price">Desde <strong>49€</strong>/mes</div>
+                        <button class="btn btn-primary" onclick="addToCart({id:'diet1', name:'Perder Peso', price:49})">Añadir al carrito</button>
+                    </div>
+
+                    <div class="diet-card" data-search="dieta ganar masa muscular">
+                        <div class="diet-icon"></div>
+                        <h3>Ganar Masa Muscular</h3>
+                        <p>Nutrición hipercalórica inteligente para maximizar tu progreso en el gimnasio.</p>
+                        <ul class="diet-features">
+                            <li>Cálculo calórico personalizado</li>
+                            <li>Distribución de macronutrientes</li>
+                            <li>Plan de suplementación</li>
+                            <li>Revisión mensual</li>
+                        </ul>
+                        <div class="diet-price">Desde <strong>59€</strong>/mes</div>
+                        <button class="btn btn-primary" onclick="addToCart({id:'diet2', name:'Ganar Masa Muscular', price:59})">Añadir al carrito</button>
+                    </div>
+
+                    <div class="diet-card" data-search="dieta salud general">
+                        <div class="diet-icon"></div>
+                        <h3>Salud General</h3>
+                        <p>Reeducación alimentaria para mejorar tu bienestar, energía y hábitos a largo plazo.</p>
+                        <ul class="diet-features">
+                            <li>Análisis de hábitos</li>
+                            <li>Menú flexible</li>
+                            <li>Soporte continuo</li>
+                        </ul>
+                        <div class="diet-price">Desde <strong>39€</strong>/mes</div>
+                        <button class="btn btn-primary" onclick="addToCart({id:'diet3', name:'Salud General', price:39})">Añadir al carrito</button>
+                    </div>
+
+                    <div class="diet-card" data-search="dieta deportiva">
+                        <div class="diet-icon"></div>
+                        <h3>Rendimiento Deportivo</h3>
+                        <p>Plan nutricional optimizado para deportistas que buscan máxima performance.</p>
+                        <ul class="diet-features">
+                            <li>Nutrición pre/post entreno</li>
+                            <li>Suplementación deportiva</li>
+                            <li>Ajuste por competición</li>
+                        </ul>
+                        <div class="diet-price">Desde <strong>69€</strong>/mes</div>
+                        <button class="btn btn-primary" onclick="addToCart({id:'diet4', name:'Rendimiento Deportivo', price:69})">Añadir al carrito</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="inscripcion" class="section">
+                <h2 class="section-title">Inscríbete en una Dieta</h2>
+                <form id="dietForm" class="diet-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dietName">Nombre completo *</label>
+                            <input type="text" id="dietName" required placeholder="Tu nombre y apellidos">
+                        </div>
+                        <div class="form-group">
+                            <label for="dietEmail">Correo electrónico *</label>
+                            <input type="email" id="dietEmail" required placeholder="tu@email.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dietPhone">Teléfono *</label>
+                            <input type="tel" id="dietPhone" required placeholder="+34 600 000 000">
+                        </div>
+                        <div class="form-group">
+                            <label for="dietPlan">Plan de dieta *</label>
+                            <select id="dietPlan" required>
+                                <option value="">Selecciona un plan</option>
+                                <option value="Perder Peso">Perder Peso</option>
+                                <option value="Ganar Masa Muscular">Ganar Masa Muscular</option>
+                                <option value="Salud General">Salud General</option>
+                                <option value="Rendimiento Deportivo">Rendimiento Deportivo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dietWeight">Peso actual (kg)</label>
+                            <input type="number" id="dietWeight" placeholder="Ej: 75">
+                        </div>
+                        <div class="form-group">
+                            <label for="dietHeight">Altura (cm)</label>
+                            <input type="number" id="dietHeight" placeholder="Ej: 175">
+                        </div>
+                        <div class="form-group">
+                            <label for="dietAge">Edad</label>
+                            <input type="number" id="dietAge" placeholder="Ej: 30">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dietGoal">Objetivo / Observaciones</label>
+                        <textarea id="dietGoal" rows="4" placeholder="Cuéntame tu objetivo, alergias, intolerancias, preferencias..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="dietTerms" required>
+                            Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Enviar inscripción</button>
+                    <p class="form-msg" id="dietFormMsg"></p>
+                </form>
+            </section>
+
+            <section id="contacto" class="section">
+                <h2 class="section-title">Contacto</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <p><a href="mailto:david@nutriciondavidbarrena.es">david@nutriciondavidbarrena.es</a></p>
+                        <p><a href="tel:+34688685230">+34 688 68 52 30</a></p>
+                        <p>Leioa, Bizkaia</p>
+                    </div>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="contactName">Nombre</label>
+                            <input type="text" id="contactName" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" required placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMsg">Mensaje</label>
+                            <textarea id="contactMsg" rows="4" required placeholder="Escribe tu mensaje..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                        <p class="form-msg" id="contactMsg"></p>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="aside-right" id="asideRight">
+            <div class="card cart-card">
+                <h3 class="cart-title">Carrito (Dietas)</h3>
+                <div id="cartItems" class="cart-items">
+                    <p class="cart-empty">Tu carrito está vacío</p>
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total-row">
+                        <span>Total:</span>
+                        <strong id="cartTotal">0.00€</strong>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="checkoutBtn" onclick="proceedToCheckout()">Pagar</button>
+                    <p class="cart-note">Pago seguro por transferencia bancaria</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <div id="paymentModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3>Finalizar compra</h3>
+            <div class="payment-info">
+                <p>Para completar tu pago, realiza una transferencia bancaria a la siguiente cuenta:</p>
+                <div class="bank-details">
+                    <p><strong>Titular:</strong> David Barreña</p>
+                    <p><strong>IBAN:</strong> ES00 0000 0000 0000 0000 0000</p>
+                    <p><strong>Banco:</strong> Tu Banco</p>
+                    <p><strong>Concepto:</strong> <span id="paymentConcept">Nutrición David Barreña</span></p>
+                </div>
+                <div class="payment-total">
+                    <p>Total a pagar: <strong id="paymentAmount">0.00€</strong></p>
+                </div>
+                <form id="paymentForm" class="payment-form">
+                    <div class="form-group">
+                        <label for="payName">Nombre completo</label>
+                        <input type="text" id="payName" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="payEmail">Correo electrónico (para confirmación)</label>
+                        <input type="email" id="payEmail" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="payReference">Nº de referencia de la transferencia</label>
+                        <input type="text" id="payReference" required placeholder="Introduce el nº de la transferencia">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Confirmar pago</button>
+                    <p class="form-msg" id="paymentMsg"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Nutrición David Barreña</h4>
+                <p>Cambiando hábitos para poder tener un buen estilo de vida</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#dietas">Dietas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Aviso legal</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                    <li><a href="#">Política de cookies</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="footer-social">
+                    <a href="https://instagram.com/davidbarrena" target="_blank" class="social-link">Instagram</a>
+                    <a href="mailto:david@nutriciondavidbarrena.es" class="social-link">Email</a>
+                    <a href="tel:+34688685230" class="social-link">Teléfono</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Nutrición David Barreña. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="funcionalidades.js"></script>
+</body>
+</html>   
