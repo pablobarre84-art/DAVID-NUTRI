@@ -1,4 +1,3 @@
-/* ===== RESET & VARIABLES ===== */
 :root {
     --brown-dark: #3E2723;
     --brown-medium: #5D4037;
@@ -28,6 +27,7 @@ body {
     background-color: var(--pastel-beige);
     color: var(--text-dark);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
@@ -38,7 +38,7 @@ h1, h2, h3, h4 {
 a { text-decoration: none; color: inherit; }
 .hidden { display: none !important; }
 
-/* ===== BUTTONS ===== */
+/* ===== BOTONES ===== */
 .btn {
     display: inline-block;
     padding: 12px 28px;
@@ -240,7 +240,6 @@ a { text-decoration: none; color: inherit; }
     box-shadow: var(--shadow);
 }
 
-/* ===== ASIDE IZQUIERDO ===== */
 .aside-left {
     position: sticky;
     top: 90px;
@@ -326,7 +325,7 @@ a { text-decoration: none; color: inherit; }
     display: inline-block;
 }
 
-/* Bio */
+/* ===== BIO ===== */
 .bio-container {
     display: flex;
     gap: 32px;
@@ -338,8 +337,10 @@ a { text-decoration: none; color: inherit; }
 }
 
 .bio-photo img {
-    width: 200px;
-    height: 200px;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid var(--pastel-brown);
@@ -369,7 +370,7 @@ a { text-decoration: none; color: inherit; }
     transform: translateY(-2px);
 }
 
-/* ===== PRODUCTOS (enlaces a FuXion) ===== */
+/* ===== PRODUCTOS ===== */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -410,7 +411,7 @@ a { text-decoration: none; color: inherit; }
     object-fit: cover;
     padding: 0;
     transition: transform 0.3s ease;
-}   
+}
 
 .product-card:hover .product-img img {
     transform: scale(1.05);
@@ -462,7 +463,8 @@ a { text-decoration: none; color: inherit; }
 
 .product-card:hover .product-add-btn {
     background: var(--brown-dark);
-}   
+}
+
 /* ===== DIETAS ===== */
 .diets-grid {
     display: grid;
@@ -494,7 +496,7 @@ a { text-decoration: none; color: inherit; }
 .diet-features li { font-size: 0.85rem; color: var(--text-medium); padding: 4px 0; }
 .diet-price { font-size: 1.1rem; color: var(--brown-dark); margin-bottom: 16px; }
 
-/* ===== FORMS ===== */
+/* ===== FORMULARIOS ===== */
 .diet-form, .contact-form {
     background: var(--white);
     border-radius: var(--radius);
@@ -567,7 +569,7 @@ a { text-decoration: none; color: inherit; }
 
 .contact-info p { margin-bottom: 12px; font-size: 0.95rem; color: var(--text-medium); }
 
-/* ===== CARRITO (solo dietas) ===== */
+/* ===== CARRITO ===== */
 .aside-right {
     position: sticky;
     top: 90px;
@@ -734,17 +736,36 @@ a { text-decoration: none; color: inherit; }
     .aside-left { order: 2; }
     .main { order: 1; }
     .aside-right { order: 3; }
+    .search-container { max-width: 280px; }
+    .hero { padding: 40px 28px; }
+    .hero h1 { font-size: 2rem; }
 }
 
 @media (max-width: 768px) {
     .header-container { padding: 12px 16px; }
     .search-container { max-width: 200px; margin: 0 12px; }
-    .hero { padding: 40px 24px; }
-    .hero h1 { font-size: 1.6rem; }
-    .bio-container { flex-direction: column; align-items: center; text-align: center; }
+    .hero { padding: 32px 20px; }
+    .hero h1 { font-size: 1.5rem; }
+    .hero p { font-size: 1rem; }
+    .bio-container { flex-direction: column; align-items: center; text-align: center; padding: 24px 16px; }
     .bio-social { justify-content: center; }
     .contact-grid { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
     .diets-grid { grid-template-columns: 1fr; }
-    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .products-grid { grid-template-columns: 1fr; }
+    .section { margin-bottom: 32px; }
+    .section-title { font-size: 1.4rem; }
+    .diet-form, .contact-form { padding: 24px 16px; }
+    .footer-container { padding: 32px 20px 24px; }
+}
+
+@media (max-width: 480px) {
+    .modal-content { padding: 20px; }
+    .diet-form, .contact-form { padding: 20px 16px; }
+    .hero { padding: 28px 16px; }
+    .hero h1 { font-size: 1.3rem; }
+    .btn { padding: 10px 20px; font-size: 0.9rem; }
+    .product-img { height: 150px; }
+    .diet-card { padding: 20px 16px; }
+    .bio-photo img { max-width: 150px; }
 }   
