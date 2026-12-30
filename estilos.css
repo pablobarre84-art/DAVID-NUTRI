@@ -103,6 +103,12 @@ a { text-decoration: none; color: inherit; }
     color: var(--brown-dark);
 }
 
+.logo img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
 .logo-icon { font-size: 1.5rem; }
 .logo-text strong { color: var(--brown-medium); }
 
@@ -397,7 +403,7 @@ a { text-decoration: none; color: inherit; }
 .product-img {
     width: 100%;
     height: 180px;
-    background: var(--pastel-cream);
+    background: var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
